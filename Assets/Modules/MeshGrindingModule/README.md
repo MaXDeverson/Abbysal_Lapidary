@@ -10,7 +10,7 @@ gets the tool's shape there (object minus tool). Works with any two meshes, in a
 3. **Read/Write** on in the import settings of both meshes.
 
 Move either of them in `Update`; the object is ground in `LateUpdate`. The tool can be swapped with
-`GrindableMesh.Tool`.
+`GrindableMesh.Tool`. `GrindableMesh.Ground` is raised every time the mesh gets a new shape.
 
 **Resolution** is the number of cells along the longest side of the object. Faces and edges are exact at any value;
 it sets the smallest detail that is kept. Time and memory grow with its cube.

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Game.MeshGrinding
@@ -30,6 +31,9 @@ namespace Game.MeshGrinding
         private Pose _pose;
         private Pose _toolPose;
         private GrindingTool _lastTool;
+
+        /// <summary>The tool has just taken something away and the mesh has a new shape.</summary>
+        public event Action Ground;
 
         /// <summary>What grinds the object; null for nothing.</summary>
         public GrindingTool Tool
@@ -96,7 +100,10 @@ namespace Game.MeshGrinding
             }
 
             if (_solid.Grind(_tool.Shape, _pose, pose, _toolPose, toolPose))
+            {
                 _solid.WriteTo(_mesh);
+                Ground?.Invoke();
+            }
 
             _pose = pose;
             _toolPose = toolPose;
