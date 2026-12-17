@@ -1,0 +1,36 @@
+# Mesh Grinding Module
+
+Grinds one mesh with another while the game runs: wherever the two overlap, the object loses what is inside the tool and
+gets the tool's shape there (object minus tool). Works with any two meshes, in any pose.
+
+## Setting it up
+
+1. `GrindingTool` on the tool, next to its `MeshFilter`.
+2. `GrindableMesh` on the object to grind, with the tool in **Tool**.
+3. **Read/Write** on in the import settings of both meshes.
+
+Move either of them in `Update`; the object is ground in `LateUpdate`. The tool can be swapped with
+`GrindableMesh.Tool`.
+
+**Resolution** is the number of cells along the longest side of the object. Faces and edges are exact at any value;
+it sets the smallest detail that is kept. Time and memory grow with its cube.
+
+## How it works
+
+* `GrindingSolid` keeps the object as a grid: which nodes are inside and, between two neighbours on different sides, the
+  exact point and normal of the surface.
+* Each step takes out the nodes inside the tool and moves the surface points to the tool's mesh where it cuts deeper. A
+  fast move is split into steps of about a cell.
+* The mesh is rebuilt from the grid by dual contouring, which keeps edges sharp. What is left of the original surface
+  keeps its normals and UVs; a cut gets its own.
+
+All of it is Burst jobs. `TriangleBvh` answers the questions about the meshes, `ToolShape` adds a coarse distance grid
+so that only the nodes close to the tool's surface are tested against its triangles.
+
+## Limits
+
+* Scale is read once: changing it later has no effect on the cut.
+* The ground object is a single submesh, drawn with its first material.
+* A tool part thinner than a cell can be missed.
+* A piece that is cut off completely stays where it is, as part of the same object.
+* The assembly is not in the list of Obfuz on purpose: its jobs are compiled by Burst.
