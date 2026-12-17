@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-3194712853467725163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d7b0acec417c9d479322e4d931ede03, type: 3}
+  m_Name: UiButtonClick
+  m_EditorClassIdentifier: Game.AudioSystem::Game.Audio.SoundDefinition
+  _id: 1001
+  _channel: 3
+  _isMultipleSound: 0
+  _clip: {fileID: 8300000, guid: b904f799454aac94b8629b533971e38f, type: 3}
+  _clips: []
+  _randomLoopStart: 0
+  _volume: 1
+  _randomizeVolume: 0
+  _volumeRange: {x: 0.85, y: 1}
+  _pitch: 1.3
+  _randomizePitch: 0
+  _pitchRange: {x: 0.97, y: 1.05}
+  _is3D: 0
+  _spatialBlend: 1
+  _minDistance: 1
+  _maxDistance: 25
+  _rolloff: 1
+  _dopplerLevel: 0
+  _cooldownSeconds: 0.05
+  _maxInstances: 2
+  _limitPolicy: 1
+  _fadeInSeconds: 0
+  _fadeOutSeconds: 0
+  _priority: 128
+  _ignoreListenerPause: 0
+  _containsCopyright: 1
+  _credits:
+  - _soundName: Button Click / Selection.wav
+    _author: aphom000
+    _license: Creative Commons 0
+    _authorUrl: https://freesound.org/s/623175/
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd5647a432c6c004897ad5e186e416e4, type: 3}
+  m_Name: UI Sounds
+  m_EditorClassIdentifier: Game.AudioSystem::Game.Audio.SoundsGroup
+  _notes: 'Interface sounds: any button pressed (ButtonClickSound), a tutorial task
+    done (TutorialTask).'
+  _sounds:
+  - {fileID: -3194712853467725163}
+  - {fileID: 4153008421937651008}
+--- !u!114 &4153008421937651008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d7b0acec417c9d479322e4d931ede03, type: 3}
+  m_Name: UiTaskCompleted
+  m_EditorClassIdentifier: Game.AudioSystem::Game.Audio.SoundDefinition
+  _id: 1008
+  _channel: 3
+  _isMultipleSound: 0
+  _clip: {fileID: 8300000, guid: 0107e8a2be4081a44bed83d388c65834, type: 3}
+  _clips: []
+  _randomLoopStart: 0
+  _volume: 0.7
+  _randomizeVolume: 0
+  _volumeRange: {x: 0.85, y: 1}
+  _pitch: 1
+  _randomizePitch: 0
+  _pitchRange: {x: 0.97, y: 1.03}
+  _is3D: 0
+  _spatialBlend: 1
+  _minDistance: 1
+  _maxDistance: 25
+  _rolloff: 1
+  _dopplerLevel: 0
+  _cooldownSeconds: 0.05
+  _maxInstances: 3
+  _limitPolicy: 1
+  _fadeInSeconds: 0
+  _fadeOutSeconds: 0
+  _priority: 128
+  _ignoreListenerPause: 0
+  _containsCopyright: 1
+  _credits:
+  - _soundName: button-pressed.wav
+    _author: StavSounds
+    _license: Creative Commons 0
+    _authorUrl: https://freesound.org/s/546078/
+  - _soundName: Success notification
+    _author: _lucy
+    _license: Creative Commons 0
+    _authorUrl: https://freesound.org/people/_lucy/

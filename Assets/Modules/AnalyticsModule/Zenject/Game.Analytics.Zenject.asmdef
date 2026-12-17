@@ -1,0 +1,17 @@
+{
+    "name": "Game.Analytics.Zenject",
+    "rootNamespace": "Game.Analytics.DI",
+    "references": [
+        "Game.Analytics.Core",
+        "Zenject"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

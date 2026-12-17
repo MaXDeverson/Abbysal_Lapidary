@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &1
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c414eef017e565c4db1442ec64ec52fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Obfuz.Editor::Obfuz.Settings.ObfuzSettings
+  buildPipelineSettings:
+    enable: 1
+    linkXmlProcessCallbackOrder: 10000
+    obfuscationProcessCallbackOrder: 10000
+  compatibilitySettings:
+    targetRuntime: 0
+  assemblySettings:
+    assembliesToObfuscate:
+    - Assembly-CSharp
+    - Game.Ads
+    - Game.Ads.AdmobImplementation
+    - Game.Analytics.Core
+    - Game.Analytics.GameAnalyticsImplementation
+    - Game.Analytics.Zenject
+    - Game.AudioSystem
+    - Game.AudioSystem.Credits
+    - Game.Cheating
+    - Game.Cheating.UI
+    - Game.GameResources
+    - Game.Obfuscation
+    - Game.Orientation
+    - Game.Privacy
+    - Game.Privacy.UmpImplementation
+    - Game.SaveSystem
+    - Game.TutorialSystem
+    - Game.UIWindows
+    - GlobalGameEvents.Core
+    - GlobalGameEvents.Zenject
+    nonObfuscatedButReferencingObfuscatedAssemblies: []
+    additionalAssemblySearchPaths: []
+    obfuscateObfuzRuntime: 1
+  obfuscationPassSettings:
+    enabledPasses: 1052419
+    ruleFiles:
+    - Assets/Modules/ObfuscationModule/Rules/obfuscation-passes.xml
+  secretSettings:
+    defaultStaticSecretKey: hyy1YKsIdzovcNRRyYYvrSiYbh0fmsV9
+    defaultDynamicSecretKey: 3z3qy81faE/HK82FWDMDSu7fYHdEs15h
+    staticSecretKeyOutputPath: Assets/Modules/ObfuscationModule/Resources/Obfuz/defaultStaticSecretKey.bytes
+    dynamicSecretKeyOutputPath: Library/Obfuz/defaultDynamicSecretKey.bytes
+    randomSeed: 586716313
+    assembliesUsingDynamicSecretKeys: []
+  encryptionVMSettings:
+    codeGenerationSecretKey: mJLZ+meOMG8cb3WEDW5MTx0wzdNKsG0u
+    encryptionOpCodeCount: 256
+    codeOutputPath: Assets/Modules/ObfuscationModule/Runtime/GeneratedEncryptionVirtualMachine.cs
+  symbolObfusSettings:
+    debug: 0
+    obfuscatedNamePrefix: $
+    useConsistentNamespaceObfuscation: 1
+    detectReflectionCompatibility: 1
+    keepUnknownSymbolInSymbolMappingFile: 1
+    symbolMappingFile: Assets/Modules/ObfuscationModule/SymbolMapping/symbol-mapping.xml
+    debugSymbolMappingFile: Library/Obfuz/symbol-mapping-debug.xml
+    ruleFiles:
+    - Assets/Modules/ObfuscationModule/Rules/unity-callbacks.generated.xml
+    customRenamePolicyTypes:
+    - Game.Obfuscation.ProjectRenamePolicy
+  constEncryptSettings:
+    encryptionLevel: 1
+    ruleFiles:
+    - Assets/Modules/ObfuscationModule/Rules/const-encryption.xml
+  removeConstFieldSettings:
+    ruleFiles: []
+  evalStackObfusSettings:
+    ruleFiles: []
+  fieldEncryptSettings:
+    encryptionLevel: 1
+    ruleFiles: []
+  callObfusSettings:
+    proxyMode: 0
+    obfuscationLevel: 1
+    maxProxyMethodCountPerDispatchMethod: 100
+    obfuscateCallToMethodInMscorlib: 0
+    ruleFiles: []
+  exprObfusSettings:
+    ruleFiles: []
+  controlFlowObfusSettings:
+    minInstructionCountOfBasicBlockToObfuscate: 3
+    ruleFiles: []
+  garbageCodeGenerationSettings:
+    codeGenerationSecret: Garbage Code
+    defaultTask:
+      codeGenerationRandomSeed: 0
+      classNamespace: __GarbageCode
+      classNamePrefix: __GeneratedGarbageClass
+      classCount: 100
+      methodCountPerClass: 10
+      fieldCountPerClass: 50
+      garbageCodeType: 1
+      outputPath: Assets/Obfuz/GarbageCode
+    additionalTasks: []
+  watermarkSettings:
+    text: Obfuscated by Obfuz
+    signatureLength: 256

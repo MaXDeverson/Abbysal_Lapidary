@@ -1,0 +1,20 @@
+{
+    "name": "Game.Analytics.Editor",
+    "rootNamespace": "Game.Analytics.EditorTools",
+    "references": [
+        "Game.Analytics.Core",
+        "Game.Analytics.Zenject",
+        "Zenject"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

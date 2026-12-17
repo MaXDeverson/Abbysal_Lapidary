@@ -1,0 +1,50 @@
+{
+  "dependencies": {
+    "com.code-philosophy.obfuz": "https://github.com/focus-creative-games/obfuz.git#v4.0.0",
+    "com.coffee.ui-effect": "https://github.com/mob-sakai/UIEffect.git?path=Packages/src",
+    "com.coffee.ui-particle": "https://github.com/mob-sakai/ParticleEffectForUGUI.git#4.9.0",
+    "com.gameanalytics.sdk": "8.4.0",
+    "com.gitamend.unityutils": "https://github.com/adammyhre/Unity-Utils.git",
+    "com.google.ads.mobile": "11.5.0",
+    "com.google.external-dependency-manager": "1.2.189",
+    "com.unity.2d.sprite": "1.0.0",
+    "com.unity.ai.assistant": "2.18.0-pre.2",
+    "com.unity.animation.rigging": "1.4.1",
+    "com.unity.cinemachine": "2.10.6",
+    "com.unity.ide.rider": "3.0.40",
+    "com.unity.inputsystem": "1.19.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.2",
+    "com.unity.postprocessing": "3.5.1",
+    "com.unity.recorder": "5.1.5",
+    "com.unity.render-pipelines.universal": "17.4.0",
+    "com.unity.shadergraph": "17.4.0",
+    "com.unity.timeline": "1.8.11",
+    "com.unity.ugui": "2.0.0",
+    "com.unity.modules.accessibility": "1.0.0",
+    "com.unity.modules.ai": "1.0.0",
+    "com.unity.modules.androidjni": "1.0.0",
+    "com.unity.modules.animation": "1.0.0",
+    "com.unity.modules.assetbundle": "1.0.0",
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.director": "1.0.0",
+    "com.unity.modules.imageconversion": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.particlesystem": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.screencapture": "1.0.0",
+    "com.unity.modules.tilemap": "1.0.0",
+    "com.unity.modules.ui": "1.0.0",
+    "com.unity.modules.uielements": "1.0.0",
+    "com.unity.modules.unitywebrequest": "1.0.0"
+  },
+  "scopedRegistries": [
+    {
+      "name": "package.openupm.com",
+      "url": "https://package.openupm.com",
+      "scopes": [
+        "com.gameanalytics",
+        "com.google"
+      ]
+    }
+  ]
+}

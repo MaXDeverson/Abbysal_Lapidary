@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7bdb27a5bb244a0872fa1f14e16c10b, type: 3}
+  m_Name: GameResourcesConfig
+  m_EditorClassIdentifier: Game.GameResources::Game.GameResources.GameResourcesConfig
+  _definitions:
+  - _icon: {fileID: -5836286094176148828, guid: caa0a83cff56f8a4998f103c045918ef, type: 3}
+    _id: Cash
+    _displayName: Cash
+    _valueType: 0
+    _prefab: {fileID: 0}
+    _initialAmount: 0
+    _hasMax: 0
+    _max: 100
+  _autoSaveInterval: 1
+  _idsFolder: Assets/Gameplay/Scripts/GameResources
+  _idsNamespace: 

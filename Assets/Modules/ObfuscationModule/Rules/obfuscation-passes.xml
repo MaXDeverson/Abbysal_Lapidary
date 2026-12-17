@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Which Obfuz passes run on which code. Every obfuscated assembly must be listed: the build stops on one that is not.
+
+  light = SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField
+          renamed symbols and encrypted constants (decrypted once, see const-encryption.xml): no per-frame cost.
+  heavy = light + CallObfus|ExprObfus|ControlFlowObfus
+          calls through encrypted proxies, scrambled arithmetic, flattened branches: far harder to follow in a
+          disassembler, but slower. Only for code worth attacking that does little or nothing every frame.
+
+  Project Settings > Obfuz > Obfuscation Pass Settings > Enabled Passes is the ceiling: a pass not enabled there runs
+  nowhere. A type name ending in * also covers its nested and compiler-generated classes (lambdas, coroutines, async).
+-->
+<obfuz>
+  <!-- Light, with the sensitive classes of Assembly-CSharp raised to heavy one by one. -->
+  <assembly name="Assembly-CSharp" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField">
+    <!-- Saves: the encryption secret and the save keys. -->
+    <type name="SaveEncryptionSecret*" enable="+CallObfus|ExprObfus|ControlFlowObfus"/>
+    <type name="GameSaveKeys*" enable="+CallObfus|ExprObfus|ControlFlowObfus"/>
+    <!-- Add here what is worth attacking in the game: the shop, the upgrades and their prices, the rewards. -->
+    <!-- Ads gating on the game's side. -->
+    <type name="AdminAdsStubSource*" enable="+CallObfus|ExprObfus|ControlFlowObfus"/>
+    <type name="AdminAdsDisableSource*" enable="+CallObfus|ExprObfus|ControlFlowObfus"/>
+    <type name="PrivacyAdsConsentSource*" enable="+CallObfus|ExprObfus|ControlFlowObfus"/>
+    <type name="AdsBannerRequest*" enable="+CallObfus|ExprObfus|ControlFlowObfus"/>
+    <type name="GameAdsLevelSource*" enable="+CallObfus|ExprObfus|ControlFlowObfus"/>
+  </assembly>
+
+  <!-- Heavy: admin mode, ads, saves, the economy (resources). -->
+  <assembly name="Game.Cheating" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField|CallObfus|ExprObfus|ControlFlowObfus"/>
+  <assembly name="Game.Cheating.UI" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField|CallObfus|ExprObfus|ControlFlowObfus"/>
+  <assembly name="Game.Ads" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField|CallObfus|ExprObfus|ControlFlowObfus"/>
+  <assembly name="Game.Ads.AdmobImplementation" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField|CallObfus|ExprObfus|ControlFlowObfus"/>
+  <assembly name="Game.SaveSystem" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField|CallObfus|ExprObfus|ControlFlowObfus"/>
+  <assembly name="Game.GameResources" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField|CallObfus|ExprObfus|ControlFlowObfus"/>
+
+  <!-- Light. -->
+  <assembly name="Game.Analytics.Core" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField"/>
+  <assembly name="Game.Analytics.GameAnalyticsImplementation" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField"/>
+  <assembly name="Game.Analytics.Zenject" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField"/>
+  <assembly name="Game.AudioSystem" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField"/>
+  <assembly name="Game.AudioSystem.Credits" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField"/>
+  <assembly name="Game.Privacy" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField"/>
+  <assembly name="Game.Privacy.UmpImplementation" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField"/>
+  <assembly name="Game.Obfuscation" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField"/>
+  <assembly name="Game.Orientation" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField"/>
+  <!-- Odin stores the steps by type and member names: ProjectRenamePolicy keeps those. -->
+  <assembly name="Game.TutorialSystem" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField"/>
+  <assembly name="Game.UIWindows" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField"/>
+  <assembly name="GlobalGameEvents.Core" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField"/>
+  <assembly name="GlobalGameEvents.Zenject" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField"/>
+</obfuz>
