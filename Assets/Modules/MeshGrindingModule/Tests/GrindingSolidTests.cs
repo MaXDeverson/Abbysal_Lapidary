@@ -117,6 +117,36 @@ namespace Game.MeshGrinding.Tests
             Assert.That(_result.vertexCount, Is.Zero);
         }
 
+        [TestCase(1f)]
+        [TestCase(-1f)]
+        public void Centre_FollowsWhatIsLeft(float mirror)
+        {
+            var scale = new Vector3(mirror, 2f, 0.5f);
+            using var solid = new GrindingSolid(GetMesh(PrimitiveType.Cube), scale, 40);
+            using var tool = new ToolShape(GetMesh(PrimitiveType.Cube), Vector3.one * 4f);
+
+            Assert.That(solid.TryFindCentre(out Vector3 centre), Is.True);
+            Assert.That(Vector3.Distance(centre, Vector3.zero), Is.LessThan(5e-3f));
+
+            // Takes what is beyond x = 0.1 in the world: the other side of a mirrored mesh.
+            Pose pose = At(2.1f, 0f, 0f);
+            solid.Grind(tool, Origin, Origin, pose, pose);
+
+            Assert.That(solid.TryFindCentre(out centre), Is.True);
+            Assert.That(Vector3.Distance(centre, new Vector3(-0.2f * mirror, 0f, 0f)), Is.LessThan(5e-3f));
+        }
+
+        [Test]
+        public void Centre_IsNotFoundWhenNothingIsLeft()
+        {
+            using var solid = new GrindingSolid(GetMesh(PrimitiveType.Cube), Vector3.one, 16);
+            using var tool = new ToolShape(GetMesh(PrimitiveType.Cube), Vector3.one * 2f);
+
+            solid.Grind(tool, Origin, Origin, Origin, Origin);
+
+            Assert.That(solid.TryFindCentre(out _), Is.False);
+        }
+
         private static Pose At(float x, float y, float z)
         {
             return new Pose(new Vector3(x, y, z), Quaternion.identity);

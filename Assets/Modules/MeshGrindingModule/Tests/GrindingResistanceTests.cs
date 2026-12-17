@@ -87,6 +87,22 @@ namespace Game.MeshGrinding.Tests
         }
 
         [Test]
+        public void TurnedAroundPivot_KeepsItInPlaceWhenHeldBack()
+        {
+            var pivot = new Vector3(0.3f, 0.2f, -0.1f);
+            _solid.Pivot = pivot;
+
+            Pose pose = At(0.5f);
+            Vector3 centre = pose.position + pivot;
+            Quaternion wanted = Quaternion.Euler(0f, 0f, 40f);
+            for (int i = 0; i < 10; i++)
+                Push(ref pose, new Pose(centre - wanted * pivot, wanted));
+
+            Assert.That(Quaternion.Angle(pose.rotation, wanted), Is.InRange(1f, 39f));
+            Assert.That(Vector3.Distance(pose.position + pose.rotation * pivot, centre), Is.LessThan(1e-4f));
+        }
+
+        [Test]
         public void Contact_IsWhereTheFaceIsCut()
         {
             Pose pose = At(0.5f);

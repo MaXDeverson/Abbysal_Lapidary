@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Game.MeshGrinding;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -10,11 +11,14 @@ using UnityEngine.InputSystem.Controls;
 /// halves work at the same time, a finger each; in the editor the mouse does one at a time.
 /// </summary>
 /// <remarks>
+/// The gem turns around the centre of mass of its shape. It is found anew when a swipe starts to turn the gem, as grinding
+/// moves it, and stays the same until the end of that swipe. The height of the gem is the height of this point.
 /// The half is decided where the swipe begins, so a finger that crosses the middle keeps doing what it started.
 /// A swipe that begins over the UI is left to the UI.
 /// Whatever moves the gem back after Update (the resistance of the tool) leaves it behind the finger; it keeps pressing
 /// towards where the finger wants it until the finger is lifted.
 /// </remarks>
+[RequireComponent(typeof(GrindableMesh))]
 public sealed class GemSwipeController : MonoBehaviour
 {
     private const int MousePointerId = -1;
@@ -22,9 +26,9 @@ public sealed class GemSwipeController : MonoBehaviour
     [Header("Right half: height")]
     [Tooltip("How far the gem moves, in world units, for a swipe as long as the screen is high.")]
     [SerializeField, Min(0f)] private float _heightPerScreen = 0.35f;
-    [Tooltip("World Y the gem cannot go below.")]
+    [Tooltip("World Y the centre of the gem cannot go below.")]
     [SerializeField] private float _minHeight = 0.15f;
-    [Tooltip("World Y the gem cannot go above.")]
+    [Tooltip("World Y the centre of the gem cannot go above.")]
     [SerializeField] private float _maxHeight = 0.45f;
 
     [Header("Left half: rotation")]
@@ -41,24 +45,36 @@ public sealed class GemSwipeController : MonoBehaviour
     private readonly HashSet<int> _pointersOnUI = new HashSet<int>();
     private readonly List<RaycastResult> _uiHits = new List<RaycastResult>();
 
+    private GrindableMesh _gem;
     private Vector2 _mouseStart;
 
     private float _targetHeight;
     private Quaternion _targetRotation;
+    private bool _isTurning;
 
     // What the fingers did in this frame, in screen heights; null for a half without a finger.
     private float? _lift;
     private Vector2? _turn;
 
-    private void OnEnable()
+    // The point the gem turns around, in the world.
+    private Vector3 Centre => transform.TransformPoint(_gem.Pivot);
+
+    private void Awake()
     {
-        _targetHeight = transform.position.y;
+        _gem = GetComponent<GrindableMesh>();
+    }
+
+    private void Start()
+    {
+        FindCentre();
+        _targetHeight = Centre.y;
         _targetRotation = transform.rotation;
     }
 
     private void OnDisable()
     {
         _pointersOnUI.Clear();
+        _isTurning = false;
     }
 
     private void OnValidate()
@@ -72,6 +88,12 @@ public sealed class GemSwipeController : MonoBehaviour
         _turn = null;
         if (!ReadTouches())
             ReadMouse();
+
+        // Before the gem is moved: its height is that of the centre.
+        bool isTurning = _turn != null;
+        if (isTurning && !_isTurning)
+            FindCentre();
+        _isTurning = isTurning;
 
         Move(_lift);
         Rotate(_turn);
@@ -135,19 +157,36 @@ public sealed class GemSwipeController : MonoBehaviour
             _turn = _turn.GetValueOrDefault() + swipe;
     }
 
+    /// <summary>Makes the centre of the shape the gem has now the point it turns around. Does not move the gem.</summary>
+    private void FindCentre()
+    {
+        if (!_gem.TryFindCentre(out Vector3 centre))
+            return;
+
+        // How far the finger is ahead stays the same.
+        float height = Centre.y;
+        _gem.Pivot = centre;
+        _targetHeight += Centre.y - height;
+    }
+
     private void Move(float? swipe)
     {
-        Vector3 position = transform.position;
+        float height = Centre.y;
         if (swipe == null)
         {
-            _targetHeight = position.y;
+            _targetHeight = height;
             return;
         }
 
-        float lead = Mathf.Clamp(_targetHeight - position.y, -_maxHeightLead, _maxHeightLead);
-        _targetHeight = Mathf.Clamp(position.y + lead + swipe.Value * _heightPerScreen, _minHeight, _maxHeight);
-        position.y = _targetHeight;
-        transform.position = position;
+        // A centre that was found beyond a limit does not make the gem jump, it just cannot go any further.
+        float min = Mathf.Min(_minHeight, height);
+        float max = Mathf.Max(_maxHeight, height);
+        float lead = Mathf.Clamp(_targetHeight - height, -_maxHeightLead, _maxHeightLead);
+        _targetHeight = Mathf.Clamp(height + lead + swipe.Value * _heightPerScreen, min, max);
+
+        // A finger that rests leaves nothing but rounding, which must not count as a move.
+        if (!Mathf.Approximately(_targetHeight, height))
+            transform.position += Vector3.up * (_targetHeight - height);
     }
 
     private void Rotate(Vector2? swipe)
@@ -163,7 +202,12 @@ public sealed class GemSwipeController : MonoBehaviour
         Quaternion turn = Quaternion.AngleAxis(swipe.Value.y * _degreesPerScreen, Vector3.right)
                           * Quaternion.AngleAxis(-swipe.Value.x * _degreesPerScreen, Vector3.up);
         _targetRotation = turn * Quaternion.RotateTowards(rotation, _targetRotation, _maxTurnLead);
+        if (_targetRotation.Equals(rotation))
+            return;
+
+        Vector3 centre = Centre;
         transform.rotation = _targetRotation;
+        transform.position += centre - Centre;
     }
 
     private bool IsOverUI(Vector2 screenPosition)

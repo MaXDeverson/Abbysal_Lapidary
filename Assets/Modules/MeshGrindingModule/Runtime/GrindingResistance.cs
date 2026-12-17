@@ -63,7 +63,7 @@ namespace Game.MeshGrinding
             if (_isTouching && IsMovingAway(solidFrom, solidTo))
                 Reset();
 
-            float distance = solid.Travel(solidFrom, solidTo, solidTo.position);
+            float distance = solid.Travel(solidFrom, solidTo);
             float freeStep = Mathf.Max(solid.CellSize * FreeStep, distance / MaxFreeSteps);
             float time = deltaTime - _debt;
             float travelled = 0f;
@@ -81,8 +81,8 @@ namespace Game.MeshGrinding
                 if (t >= 1f)
                     travelled = distance;
 
-                Pose nextPose = GrindingSolid.Interpolate(solidFrom, solidTo, t);
-                Pose nextToolPose = GrindingSolid.Interpolate(toolFrom, toolTo, t);
+                Pose nextPose = solid.Interpolate(solidFrom, solidTo, t);
+                Pose nextToolPose = GrindingSolid.InterpolateTool(toolFrom, toolTo, t);
                 _isTouching = solid.Grind(tool, pose, nextPose, toolPose, nextToolPose);
                 pose = nextPose;
                 toolPose = nextToolPose;

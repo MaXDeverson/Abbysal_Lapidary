@@ -29,6 +29,12 @@ Code that moves the object should keep where it wants it to be, and not add to w
 `GrindableMesh.Contact` tells where the last cut was, how wide and how much it took: for dust, sound and vibration. See
 `GrindingDust`.
 
+## Turning around the centre
+
+`GrindableMesh.TryFindCentre` finds the centre of mass of the shape as it is now: grinding moves it. Code that turns the
+object around a point other than its origin should also put that point in `GrindableMesh.Pivot`. An object the tool holds back
+half way through a turn then still turns around it and does not creep away.
+
 ## How it works
 
 * `GrindingSolid` keeps the object as a grid: which nodes are inside and, between two neighbours on different sides, the

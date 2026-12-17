@@ -32,7 +32,14 @@ namespace Game.MeshGrinding
         private readonly float3 _scale;
         private readonly float3 _origin;
         private readonly float _cellSize;
-        private readonly float _radius;
+
+        // The box of the source mesh, scaled.
+        private readonly float3 _min;
+        private readonly float3 _max;
+
+        // Scaled too; the radius is from the pivot to the furthest corner of the box.
+        private float3 _pivot;
+        private float _radius;
 
         private MeshTriangles _source;
         private SolidGrid _grid;
@@ -51,14 +58,15 @@ namespace Game.MeshGrinding
 
             float3 a = (float3)mesh.bounds.min * _scale;
             float3 b = (float3)mesh.bounds.max * _scale;
-            float3 min = math.min(a, b);
-            float3 size = math.max(a, b) - min;
+            _min = math.min(a, b);
+            _max = math.max(a, b);
+            float3 size = _max - _min;
             _cellSize = math.max(math.cmax(size) / resolution, 1e-6f);
 
             // Not a whole number of cells: the flat sides of a mesh are then never exactly on the nodes of the grid.
             const float margin = 1.618f;
-            _origin = min - margin * _cellSize;
-            _radius = math.length(math.max(math.abs(a), math.abs(b)));
+            _origin = _min - margin * _cellSize;
+            Pivot = Vector3.zero;
             int3 dimensions = (int3)math.ceil(size / _cellSize + margin) + 2;
 
             _source = MeshTriangles.Read(mesh, _scale, _origin, 1f / _cellSize, Allocator.Persistent);
@@ -98,6 +106,20 @@ namespace Game.MeshGrinding
         /// <summary>What the last <see cref="Grind"/> has cut; only says something if that returned true.</summary>
         public GrindingContact Contact { get; private set; }
 
+        /// <summary>
+        /// The point the solid turns around between two poses, in the local space of the source mesh: it goes straight from
+        /// one to the other while the rest turns about it. The origin of the mesh by default.
+        /// </summary>
+        public Vector3 Pivot
+        {
+            get => _pivot / _scale;
+            set
+            {
+                _pivot = (float3)value * _scale;
+                _radius = math.length(math.max(math.abs(_min - _pivot), math.abs(_max - _pivot)));
+            }
+        }
+
         internal float CellSize => _cellSize;
 
         public void Dispose()
@@ -111,6 +133,24 @@ namespace Game.MeshGrinding
             _layerBounds.Dispose();
         }
 
+        /// <summary>Finds the centre of mass of what is left, in the local space of the source mesh.</summary>
+        /// <returns>False if nothing is left.</returns>
+        public bool TryFindCentre(out Vector3 centre)
+        {
+            using var result = new NativeReference<float4>(Allocator.TempJob);
+            new FindCentreJob
+            {
+                Dimensions = _grid.Dimensions,
+                Solid = _grid.Solid,
+                Crossings = _grid.Crossings,
+                Result = result,
+            }.Run();
+
+            float4 found = result.Value;
+            centre = (_origin + found.xyz * _cellSize) / _scale;
+            return found.w > 0f;
+        }
+
         /// <summary>
         /// Takes away everything the tool goes through while the solid and the tool move from one pose to another: in steps
         /// of about a cell, so that a fast move does not jump over anything.
@@ -118,8 +158,7 @@ namespace Game.MeshGrinding
         /// <returns>False if the tool did not touch the solid and it is as it was.</returns>
         public bool Grind(ToolShape tool, Pose solidFrom, Pose solidTo, Pose toolFrom, Pose toolTo)
         {
-            float distance = Travel(solidFrom, solidTo, solidTo.position)
-                             + Travel(toolFrom, toolTo, solidTo.position);
+            float distance = Travel(solidFrom, solidTo) + TravelOfTool(toolFrom, toolTo, solidTo);
             int steps = math.clamp((int)math.ceil(distance / _cellSize), 1, MaxSteps);
 
             JobHandle handle = default;
@@ -127,7 +166,7 @@ namespace Game.MeshGrinding
             {
                 float t = (float)step / steps;
                 Pose solidPose = Interpolate(solidFrom, solidTo, t);
-                Pose toolPose = Interpolate(toolFrom, toolTo, t);
+                Pose toolPose = InterpolateTool(toolFrom, toolTo, t);
                 handle = ScheduleStep(tool.Data, solidPose, toolPose, handle);
             }
 
@@ -291,10 +330,33 @@ namespace Game.MeshGrinding
             };
         }
 
-        /// <summary>The longest way any point of the solid goes, seen from the object that moves.</summary>
-        internal float Travel(Pose from, Pose to, Vector3 solidPosition)
+        /// <summary>The longest way any point of the solid goes.</summary>
+        internal float Travel(Pose from, Pose to)
         {
-            float reach = Vector3.Distance(to.position, solidPosition) + _radius;
+            return Vector3.Distance(GetPivot(from), GetPivot(to)) + Angle(from.rotation, to.rotation) * _radius;
+        }
+
+        /// <summary>The solid on its way from one pose to another, turning around its <see cref="Pivot"/>.</summary>
+        internal Pose Interpolate(Pose from, Pose to, float t)
+        {
+            // Without the rounding of the pivot: whoever moves the solid compares the poses.
+            if (t >= 1f)
+                return to;
+
+            Quaternion rotation = Quaternion.Slerp(from.rotation, to.rotation, t);
+            Vector3 pivot = Vector3.Lerp(GetPivot(from), GetPivot(to), t);
+            return new Pose(pivot - rotation * (Vector3)_pivot, rotation);
+        }
+
+        private Vector3 GetPivot(Pose pose)
+        {
+            return pose.position + pose.rotation * (Vector3)_pivot;
+        }
+
+        /// <summary>The longest way any point of the solid goes, seen from the tool.</summary>
+        private float TravelOfTool(Pose from, Pose to, Pose solid)
+        {
+            float reach = Vector3.Distance(to.position, GetPivot(solid)) + _radius;
             return Vector3.Distance(from.position, to.position) + Angle(from.rotation, to.rotation) * reach;
         }
 
@@ -305,7 +367,7 @@ namespace Game.MeshGrinding
             return 2f * math.asin(math.min(sine, 1f));
         }
 
-        internal static Pose Interpolate(Pose from, Pose to, float t)
+        internal static Pose InterpolateTool(Pose from, Pose to, float t)
         {
             return new Pose(
                 Vector3.Lerp(from.position, to.position, t),

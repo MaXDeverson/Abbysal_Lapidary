@@ -56,6 +56,23 @@ namespace Game.MeshGrinding
             set => _tool = value;
         }
 
+        /// <summary>
+        /// The point, in local space, the object is turned around by whoever moves it: it stays there when the tool holds
+        /// the object back half way through a turn. Can be set once the object is awake.
+        /// </summary>
+        public Vector3 Pivot
+        {
+            get => _solid.Pivot;
+            set => _solid.Pivot = value;
+        }
+
+        /// <summary>Finds the centre of mass of what is left of the object, in local space.</summary>
+        /// <returns>False if it is all ground away.</returns>
+        public bool TryFindCentre(out Vector3 centre)
+        {
+            return _solid.TryFindCentre(out centre);
+        }
+
         private void Awake()
         {
             var meshFilter = GetComponent<MeshFilter>();
