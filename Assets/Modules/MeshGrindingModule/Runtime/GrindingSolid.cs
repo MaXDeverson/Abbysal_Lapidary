@@ -37,6 +37,7 @@ namespace Game.MeshGrinding
         private MeshTriangles _source;
         private SolidGrid _grid;
         private NativeArray<byte> _changedLayers;
+        private NativeArray<CutSum> _cuts;
         private NativeArray<float3> _cellVertices;
         private NativeArray<int> _quadCounts;
         private NativeArray<LayerBounds> _layerBounds;
@@ -63,6 +64,7 @@ namespace Game.MeshGrinding
             _source = MeshTriangles.Read(mesh, _scale, _origin, 1f / _cellSize, Allocator.Persistent);
             _grid = new SolidGrid(dimensions, Allocator.Persistent);
             _changedLayers = new NativeArray<byte>(dimensions.z, Allocator.Persistent);
+            _cuts = new NativeArray<CutSum>(dimensions.z, Allocator.Persistent);
             _cellVertices = new NativeArray<float3>(_grid.NodeCount, Allocator.Persistent);
             _quadCounts = new NativeArray<int>(dimensions.z, Allocator.Persistent);
             _layerBounds = new NativeArray<LayerBounds>(dimensions.z, Allocator.Persistent);
@@ -77,6 +79,11 @@ namespace Game.MeshGrinding
                 Solid = _grid.Solid,
                 Crossings = _grid.Crossings,
             }.ScheduleParallel(dimensions.z, 1, fill).Complete();
+
+            int solidNodes = 0;
+            foreach (byte node in _grid.Solid)
+                solidNodes += node;
+            InitialVolume = solidNodes * _cellSize * _cellSize * _cellSize;
         }
 
         /// <summary>Angle between two parts of a cut, in degrees, up to which the edge between them is shaded smooth.</summary>
@@ -85,11 +92,20 @@ namespace Game.MeshGrinding
         /// <summary>World size of one repeat of the texture on a cut.</summary>
         public float CutTextureSize { get; set; } = 0.1f;
 
+        /// <summary>World volume of the solid before anything was ground off it.</summary>
+        public float InitialVolume { get; }
+
+        /// <summary>What the last <see cref="Grind"/> has cut; only says something if that returned true.</summary>
+        public GrindingContact Contact { get; private set; }
+
+        internal float CellSize => _cellSize;
+
         public void Dispose()
         {
             _source.Dispose();
             _grid.Dispose();
             _changedLayers.Dispose();
+            _cuts.Dispose();
             _cellVertices.Dispose();
             _quadCounts.Dispose();
             _layerBounds.Dispose();
@@ -118,11 +134,17 @@ namespace Game.MeshGrinding
             handle.Complete();
 
             bool changed = false;
+            CutSum cuts = default;
             for (int i = 0; i < _changedLayers.Length; i++)
             {
                 changed |= _changedLayers[i] != 0;
+                cuts.Add(_cuts[i]);
                 _changedLayers[i] = 0;
+                _cuts[i] = default;
             }
+
+            if (changed)
+                Contact = ToContact(cuts, solidTo);
 
             return changed;
         }
@@ -247,18 +269,43 @@ namespace Game.MeshGrinding
                 Solid = _grid.Solid,
                 Crossings = _grid.Crossings,
                 ChangedLayers = _changedLayers,
+                Cuts = _cuts,
             }.ScheduleParallel(layers, 1, remove);
         }
 
-        /// <summary>The longest way any point of the solid goes, seen from the object that moves.</summary>
-        private float Travel(Pose from, Pose to, Vector3 solidPosition)
+        private GrindingContact ToContact(in CutSum cuts, Pose solid)
         {
-            float reach = Vector3.Distance(to.position, solidPosition) + _radius;
-            return Vector3.Distance(from.position, to.position)
-                   + math.radians(Quaternion.Angle(from.rotation, to.rotation)) * reach;
+            if (cuts.Volume <= 0f)
+                return new GrindingContact { Point = solid.position, Normal = Vector3.down };
+
+            float3 point = cuts.Points / cuts.Volume;
+
+            // On average the points of a disc are at 1 / sqrt(2) of its radius from the middle.
+            float spread = math.max(0f, cuts.SquaredLengths / cuts.Volume - math.lengthsq(point));
+            return new GrindingContact
+            {
+                Point = solid.position + solid.rotation * (Vector3)(_origin + point * _cellSize),
+                Normal = solid.rotation * (Vector3)math.normalizesafe(cuts.Normals, math.down()),
+                Radius = math.sqrt(2f * spread) * _cellSize,
+                Volume = cuts.Volume * _cellSize * _cellSize * _cellSize,
+            };
         }
 
-        private static Pose Interpolate(Pose from, Pose to, float t)
+        /// <summary>The longest way any point of the solid goes, seen from the object that moves.</summary>
+        internal float Travel(Pose from, Pose to, Vector3 solidPosition)
+        {
+            float reach = Vector3.Distance(to.position, solidPosition) + _radius;
+            return Vector3.Distance(from.position, to.position) + Angle(from.rotation, to.rotation) * reach;
+        }
+
+        /// <summary>In radians. Quaternion.Angle gives zero for the small turns of a single frame.</summary>
+        private static float Angle(quaternion from, quaternion to)
+        {
+            float sine = math.length(math.mul(math.conjugate(from), to).value.xyz);
+            return 2f * math.asin(math.min(sine, 1f));
+        }
+
+        internal static Pose Interpolate(Pose from, Pose to, float t)
         {
             return new Pose(
                 Vector3.Lerp(from.position, to.position, t),

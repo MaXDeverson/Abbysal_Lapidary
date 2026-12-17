@@ -10,6 +10,7 @@ namespace Game.MeshGrinding
     /// <remarks>
     /// Runs in LateUpdate, after everything that moves the object or the tool in this frame. The scale is read once, and
     /// the mesh becomes a single submesh, drawn with the first material.
+    /// The tool resists: an object that is pushed into it faster than it can be ground is put back to where it has got to.
     /// </remarks>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(MeshFilter))]
@@ -26,6 +27,16 @@ namespace Game.MeshGrinding
         [Tooltip("World size of one repeat of the material's texture on a cut.")]
         [SerializeField, Min(0.0001f)] private float _cutTextureSize = 0.1f;
 
+        [Header("Resistance")]
+        [Tooltip("Seconds it takes the tool to grind the whole object away, however hard it is pushed: the hardness of the " +
+                 "material. A wide face sinks in slower than a corner. 0 for no resistance at all.")]
+        [SerializeField, Min(0f)] private float _grindTime = 16f;
+
+        [Tooltip("How fast the object goes through the tool at most, in world units per second, even with a thin corner.")]
+        [SerializeField, Min(0.0001f)] private float _maxGrindSpeed = 0.02f;
+
+        private readonly GrindingResistance _resistance = new GrindingResistance();
+
         private GrindingSolid _solid;
         private Mesh _mesh;
         private Pose _pose;
@@ -34,6 +45,9 @@ namespace Game.MeshGrinding
 
         /// <summary>The tool has just taken something away and the mesh has a new shape.</summary>
         public event Action Ground;
+
+        /// <summary>What the tool has cut in this frame; read it when <see cref="Ground"/> is raised.</summary>
+        public GrindingContact Contact { get; private set; }
 
         /// <summary>What grinds the object; null for nothing.</summary>
         public GrindingTool Tool
@@ -70,6 +84,7 @@ namespace Game.MeshGrinding
         {
             // Where the two were before says nothing about how they came to where they are when it goes on.
             _lastTool = null;
+            _resistance.Reset();
         }
 
         private void OnDestroy()
@@ -94,19 +109,42 @@ namespace Game.MeshGrinding
                 _pose = pose;
                 _toolPose = toolPose;
             }
-            else if (pose == _pose && toolPose == _toolPose)
+            else if (pose.Equals(_pose) && toolPose.Equals(_toolPose))
             {
+                _resistance.Rest(Time.deltaTime);
                 return;
             }
 
-            if (_solid.Grind(_tool.Shape, _pose, pose, _toolPose, toolPose))
+            if (Grind(ref pose, toolPose, out GrindingContact contact))
             {
+                Contact = contact;
                 _solid.WriteTo(_mesh);
                 Ground?.Invoke();
             }
 
             _pose = pose;
             _toolPose = toolPose;
+        }
+
+        /// <param name="pose">Where the object wants to be; comes back as where the tool lets it.</param>
+        private bool Grind(ref Pose pose, Pose toolPose, out GrindingContact contact)
+        {
+            if (_grindTime <= 0f)
+            {
+                bool isGround = _solid.Grind(_tool.Shape, _pose, pose, _toolPose, toolPose);
+                contact = _solid.Contact;
+                return isGround;
+            }
+
+            _resistance.MaxSpeed = _maxGrindSpeed;
+            _resistance.VolumePerSecond = _solid.InitialVolume / _grindTime;
+
+            Pose wanted = pose;
+            bool changed = _resistance.Grind(
+                _solid, _tool.Shape, _pose, ref pose, _toolPose, toolPose, Time.deltaTime, out contact);
+            if (!pose.Equals(wanted))
+                transform.SetPositionAndRotation(pose.position, pose.rotation);
+            return changed;
         }
 
         private static Pose GetPose(Transform target)

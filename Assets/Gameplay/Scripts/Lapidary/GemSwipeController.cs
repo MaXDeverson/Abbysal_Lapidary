@@ -12,6 +12,8 @@ using UnityEngine.InputSystem.Controls;
 /// <remarks>
 /// The half is decided where the swipe begins, so a finger that crosses the middle keeps doing what it started.
 /// A swipe that begins over the UI is left to the UI.
+/// Whatever moves the gem back after Update (the resistance of the tool) leaves it behind the finger; it keeps pressing
+/// towards where the finger wants it until the finger is lifted.
 /// </remarks>
 public sealed class GemSwipeController : MonoBehaviour
 {
@@ -29,10 +31,30 @@ public sealed class GemSwipeController : MonoBehaviour
     [Tooltip("How far the gem turns, in degrees, for a swipe as long as the screen is high.")]
     [SerializeField, Min(0f)] private float _degreesPerScreen = 360f;
 
+    [Header("Pressing on the tool")]
+    [Tooltip("How far, in world units, the finger may get ahead of a gem that is held back: it is the way the finger has to " +
+             "go back before the gem comes off the tool.")]
+    [SerializeField, Min(0f)] private float _maxHeightLead = 0.01f;
+    [Tooltip("The same for turning, in degrees.")]
+    [SerializeField, Min(0f)] private float _maxTurnLead = 12f;
+
     private readonly HashSet<int> _pointersOnUI = new HashSet<int>();
     private readonly List<RaycastResult> _uiHits = new List<RaycastResult>();
 
     private Vector2 _mouseStart;
+
+    private float _targetHeight;
+    private Quaternion _targetRotation;
+
+    // What the fingers did in this frame, in screen heights; null for a half without a finger.
+    private float? _lift;
+    private Vector2? _turn;
+
+    private void OnEnable()
+    {
+        _targetHeight = transform.position.y;
+        _targetRotation = transform.rotation;
+    }
 
     private void OnDisable()
     {
@@ -46,8 +68,13 @@ public sealed class GemSwipeController : MonoBehaviour
 
     private void Update()
     {
+        _lift = null;
+        _turn = null;
         if (!ReadTouches())
             ReadMouse();
+
+        Move(_lift);
+        Rotate(_turn);
     }
 
     private bool ReadTouches()
@@ -96,31 +123,47 @@ public sealed class GemSwipeController : MonoBehaviour
             return;
         }
 
-        if (_pointersOnUI.Contains(pointerId) || delta == Vector2.zero)
+        if (_pointersOnUI.Contains(pointerId))
             return;
 
         // In screen heights, so that a swipe does the same on every resolution.
         Vector2 swipe = delta / Screen.height;
 
         if (start.x >= Screen.width * 0.5f)
-            Move(swipe.y);
+            _lift = _lift.GetValueOrDefault() + swipe.y;
         else
-            Rotate(swipe);
+            _turn = _turn.GetValueOrDefault() + swipe;
     }
 
-    private void Move(float swipe)
+    private void Move(float? swipe)
     {
         Vector3 position = transform.position;
-        position.y = Mathf.Clamp(position.y + swipe * _heightPerScreen, _minHeight, _maxHeight);
+        if (swipe == null)
+        {
+            _targetHeight = position.y;
+            return;
+        }
+
+        float lead = Mathf.Clamp(_targetHeight - position.y, -_maxHeightLead, _maxHeightLead);
+        _targetHeight = Mathf.Clamp(position.y + lead + swipe.Value * _heightPerScreen, _minHeight, _maxHeight);
+        position.y = _targetHeight;
         transform.position = position;
     }
 
-    private void Rotate(Vector2 swipe)
+    private void Rotate(Vector2? swipe)
     {
+        Quaternion rotation = transform.rotation;
+        if (swipe == null)
+        {
+            _targetRotation = rotation;
+            return;
+        }
+
         // The side of the gem that faces the camera follows the finger.
-        Quaternion turn = Quaternion.AngleAxis(swipe.y * _degreesPerScreen, Vector3.right)
-                          * Quaternion.AngleAxis(-swipe.x * _degreesPerScreen, Vector3.up);
-        transform.rotation = turn * transform.rotation;
+        Quaternion turn = Quaternion.AngleAxis(swipe.Value.y * _degreesPerScreen, Vector3.right)
+                          * Quaternion.AngleAxis(-swipe.Value.x * _degreesPerScreen, Vector3.up);
+        _targetRotation = turn * Quaternion.RotateTowards(rotation, _targetRotation, _maxTurnLead);
+        transform.rotation = _targetRotation;
     }
 
     private bool IsOverUI(Vector2 screenPosition)

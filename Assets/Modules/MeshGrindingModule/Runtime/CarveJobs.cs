@@ -117,6 +117,31 @@ namespace Game.MeshGrinding
         }
     }
 
+    /// <summary>Sums over the surface points a tool has moved, weighted with the volume that went with each. In cells.</summary>
+    internal struct CutSum
+    {
+        public float Volume;
+        public float3 Points;
+        public float3 Normals;
+        public float SquaredLengths;
+
+        public void Add(float volume, float3 point, float3 normal)
+        {
+            Volume += volume;
+            Points += point * volume;
+            Normals += normal * volume;
+            SquaredLengths += math.lengthsq(point) * volume;
+        }
+
+        public void Add(in CutSum other)
+        {
+            Volume += other.Volume;
+            Points += other.Points;
+            Normals += other.Normals;
+            SquaredLengths += other.SquaredLengths;
+        }
+    }
+
     /// <summary>Moves the surface of the solid to the surface of the tool wherever the tool cuts in deeper.</summary>
     [BurstCompile]
     internal struct CutCrossingsJob : IJobFor
@@ -135,12 +160,14 @@ namespace Game.MeshGrinding
         [ReadOnly] public NativeArray<byte> Solid;
         [NativeDisableParallelForRestriction] public NativeArray<SurfaceCrossing> Crossings;
         [WriteOnly, NativeDisableParallelForRestriction] public NativeArray<byte> ChangedLayers;
+        [NativeDisableParallelForRestriction] public NativeArray<CutSum> Cuts;
 
         public void Execute(int index)
         {
             int z = From.z + index;
             int3 strides = SolidGrid.Strides(Dimensions);
             bool changed = false;
+            CutSum cuts = Cuts[z];
 
             for (int y = From.y; y <= To.y; y++)
             {
@@ -153,18 +180,24 @@ namespace Game.MeshGrinding
                     for (int axis = 0; axis < 3; axis++)
                     {
                         if (position[axis] + 1 < Dimensions[axis] && Solid[node + strides[axis]] != solid)
-                            changed |= Cut(position, node * 3 + axis, axis, solid != 0);
+                            changed |= Cut(position, node * 3 + axis, axis, solid != 0, ref cuts);
                     }
                 }
             }
 
-            if (changed)
-                ChangedLayers[z] = 1;
+            if (!changed)
+                return;
+
+            ChangedLayers[z] = 1;
+            Cuts[z] = cuts;
         }
 
-        private bool Cut(int3 position, int index, int axis, bool isLowerSolid)
+        private bool Cut(int3 position, int index, int axis, bool isLowerSolid, ref CutSum cuts)
         {
             SurfaceCrossing crossing = Crossings[index];
+
+            // How much is left of the solid on this edge.
+            float left = 1f;
 
             float3 start = position;
             if (!isLowerSolid)
@@ -178,8 +211,7 @@ namespace Game.MeshGrinding
 
             if (crossing.Exists)
             {
-                // How much is left of the solid on this edge.
-                float left = isLowerSolid ? crossing.Position : 1f - crossing.Position;
+                left = isLowerSolid ? crossing.Position : 1f - crossing.Position;
                 if (!isHit || t > left - SmallestCut)
                     return false;
             }
@@ -198,6 +230,13 @@ namespace Game.MeshGrinding
             crossing.Triangle = SurfaceCrossing.CutTriangle;
             crossing.Normal = math.normalize(math.mul(math.transpose(GridAxesInTool), normalInTool));
             Crossings[index] = crossing;
+
+            // The more a face is turned from this axis, the fewer of its points are on it and the longer the cut is along
+            // it: a cosine for each, and the three axes together give the volume at any angle.
+            float3 normal = crossing.Normal;
+            float3 point = position;
+            point[axis] += crossing.Position;
+            cuts.Add(math.max(0f, left - t) * normal[axis] * normal[axis], point, normal);
             return true;
         }
     }
