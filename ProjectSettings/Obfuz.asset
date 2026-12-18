@@ -31,6 +31,8 @@ MonoBehaviour:
     - Game.Cheating
     - Game.Cheating.UI
     - Game.GameResources
+    - Game.GemRendering
+    - Game.MeshGrinding
     - Game.Obfuscation
     - Game.Orientation
     - Game.Privacy

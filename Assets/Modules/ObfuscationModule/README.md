@@ -149,6 +149,9 @@ mapping of development builds goes there too.
 
 - **A new runtime asmdef of ours** — add it to Project Settings → Obfuz → Assembly Settings → Assemblies To Obfuscate
   and to `obfuscation-passes.xml` (light or heavy). The preflight names any that is missing from either.
+- **A new Burst job** — Obfuz leaves alone the jobs and the methods they call directly, but not code a job reaches only
+  through an interface (an `IComparer<T>` given to `Sort`) or a constructor: encrypted constants there do not compile in
+  Burst. Give such a type `enable="SymbolObfus"` in `obfuscation-passes.xml`, as `TriangleBvh/BuildJob/CentreComparer` has.
 - **New save data** — nothing to do: a class implementing `ISavableData` keeps its fields by itself. Its nested classes
   must be `[Serializable]` anyway, or JsonUtility does not write them.
 - **Other keys** — change Default Static Secret Key / Code Generation Secret Key, then run Obfuz → GenerateEncryptionVM

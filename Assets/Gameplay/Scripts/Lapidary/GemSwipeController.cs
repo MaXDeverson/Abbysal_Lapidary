@@ -15,6 +15,8 @@ using UnityEngine.InputSystem.Controls;
 /// moves it, and stays the same until the end of that swipe. The height of the gem is the height of this point.
 /// The half is decided where the swipe begins, so a finger that crosses the middle keeps doing what it started.
 /// A swipe that begins over the UI is left to the UI.
+/// When the finger on the right half is lifted, the gem flies back to the height it had at the start; a new swipe there
+/// catches it on the way.
 /// Whatever moves the gem back after Update (the resistance of the tool) leaves it behind the finger; it keeps pressing
 /// towards where the finger wants it until the finger is lifted.
 /// </remarks>
@@ -23,6 +25,9 @@ public sealed class GemSwipeController : MonoBehaviour
 {
     private const int MousePointerId = -1;
 
+    // World units: how close to its initial height the gem is put right there.
+    private const float ReturnPrecision = 0.0001f;
+
     [Header("Right half: height")]
     [Tooltip("How far the gem moves, in world units, for a swipe as long as the screen is high.")]
     [SerializeField, Min(0f)] private float _heightPerScreen = 0.35f;
@@ -30,6 +35,9 @@ public sealed class GemSwipeController : MonoBehaviour
     [SerializeField] private float _minHeight = 0.15f;
     [Tooltip("World Y the centre of the gem cannot go above.")]
     [SerializeField] private float _maxHeight = 0.45f;
+    [Tooltip("How smoothly, in seconds, the gem flies back to its initial height once the finger is lifted: less is faster. " +
+             "The whole flight takes a few times as long.")]
+    [SerializeField, Min(0f)] private float _returnSmoothTime = 0.1f;
 
     [Header("Left half: rotation")]
     [Tooltip("How far the gem turns, in degrees, for a swipe as long as the screen is high.")]
@@ -52,6 +60,10 @@ public sealed class GemSwipeController : MonoBehaviour
     private Quaternion _targetRotation;
     private bool _isTurning;
 
+    private float _initialHeight;
+    private float _returnVelocity;
+    private bool _isReturning;
+
     // What the fingers did in this frame, in screen heights; null for a half without a finger.
     private float? _lift;
     private Vector2? _turn;
@@ -67,7 +79,8 @@ public sealed class GemSwipeController : MonoBehaviour
     private void Start()
     {
         FindCentre();
-        _targetHeight = Centre.y;
+        _initialHeight = Centre.y;
+        _targetHeight = _initialHeight;
         _targetRotation = transform.rotation;
     }
 
@@ -175,8 +188,14 @@ public sealed class GemSwipeController : MonoBehaviour
         if (swipe == null)
         {
             _targetHeight = height;
+            if (_isReturning)
+                Return(height);
             return;
         }
+
+        // From a standstill, as soon as the finger is lifted.
+        _isReturning = true;
+        _returnVelocity = 0f;
 
         // A centre that was found beyond a limit does not make the gem jump, it just cannot go any further.
         float min = Mathf.Min(_minHeight, height);
@@ -187,6 +206,19 @@ public sealed class GemSwipeController : MonoBehaviour
         // A finger that rests leaves nothing but rounding, which must not count as a move.
         if (!Mathf.Approximately(_targetHeight, height))
             transform.position += Vector3.up * (_targetHeight - height);
+    }
+
+    /// <summary>Takes the gem closer to its initial height for this frame, until it is there.</summary>
+    private void Return(float height)
+    {
+        _targetHeight = Mathf.SmoothDamp(height, _initialHeight, ref _returnVelocity, _returnSmoothTime);
+        if (Mathf.Abs(_targetHeight - _initialHeight) <= ReturnPrecision)
+        {
+            _targetHeight = _initialHeight;
+            _isReturning = false;
+        }
+
+        transform.position += Vector3.up * (_targetHeight - height);
     }
 
     private void Rotate(Vector2? swipe)

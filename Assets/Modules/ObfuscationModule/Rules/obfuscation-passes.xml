@@ -40,6 +40,12 @@
   <assembly name="Game.Analytics.Zenject" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField"/>
   <assembly name="Game.AudioSystem" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField"/>
   <assembly name="Game.AudioSystem.Credits" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField"/>
+  <assembly name="Game.GemRendering" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField"/>
+  <assembly name="Game.MeshGrinding" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField">
+    <!-- Obfuz leaves Burst jobs and what they call alone, but not a comparer a job only reaches through IComparer:
+         its constants would be encrypted, and Burst cannot compile that. -->
+    <type name="Game.MeshGrinding.TriangleBvh/BuildJob/CentreComparer" enable="SymbolObfus"/>
+  </assembly>
   <assembly name="Game.Privacy" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField"/>
   <assembly name="Game.Privacy.UmpImplementation" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField"/>
   <assembly name="Game.Obfuscation" enable="SymbolObfus|ConstEncrypt|FieldEncrypt|RemoveConstField"/>
