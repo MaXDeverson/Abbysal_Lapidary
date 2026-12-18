@@ -81,8 +81,8 @@
       <field signature="float $Obfuz$RVA_Value77" newName="$PB" />
       <field signature="float $Obfuz$RVA_Value78" newName="$qB" />
       <field signature="float $Obfuz$RVA_Value79" newName="$QB" />
-      <field signature="string $Obfuz$RVA_Value80" newName="$rB" />
-      <field signature="string $Obfuz$RVA_Value81" newName="$RB" />
+      <field signature="float $Obfuz$RVA_Value80" newName="$rB" />
+      <field signature="float $Obfuz$RVA_Value81" newName="$RB" />
       <field signature="string $Obfuz$RVA_Value82" newName="$sB" />
       <field signature="string $Obfuz$RVA_Value83" newName="$SB" />
       <field signature="string $Obfuz$RVA_Value84" newName="$tB" />
@@ -98,39 +98,42 @@
       <field signature="string $Obfuz$RVA_Value94" newName="$yB" />
       <field signature="string $Obfuz$RVA_Value95" newName="$YB" />
       <field signature="string $Obfuz$RVA_Value96" newName="$zB" />
-      <field signature="int $Obfuz$RVA_Value97" newName="$ZB" />
-      <field signature="int $Obfuz$RVA_Value98" newName="$ac" />
-      <field signature="float $Obfuz$RVA_Value99" newName="$Ac" />
-      <field signature="float $Obfuz$RVA_Value100" newName="$bc" />
-      <field signature="float $Obfuz$RVA_Value101" newName="$Bc" />
+      <field signature="string $Obfuz$RVA_Value97" newName="$ZB" />
+      <field signature="string $Obfuz$RVA_Value98" newName="$ac" />
+      <field signature="string $Obfuz$RVA_Value99" newName="$Ac" />
+      <field signature="int $Obfuz$RVA_Value100" newName="$bc" />
+      <field signature="int $Obfuz$RVA_Value101" newName="$Bc" />
       <field signature="float $Obfuz$RVA_Value102" newName="$cc" />
-      <field signature="string $Obfuz$RVA_Value103" newName="$Cc" />
-      <field signature="int $Obfuz$RVA_Value104" newName="$dc" />
-      <field signature="int $Obfuz$RVA_Value105" newName="$Dc" />
-      <field signature="int $Obfuz$RVA_Value106" newName="$ec" />
-      <field signature="double $Obfuz$RVA_Value107" newName="$Ec" />
-      <field signature="string $Obfuz$RVA_Value108" newName="$fc" />
-      <field signature="string $Obfuz$RVA_Value109" newName="$Fc" />
-      <field signature="string $Obfuz$RVA_Value110" newName="$gc" />
+      <field signature="float $Obfuz$RVA_Value103" newName="$Cc" />
+      <field signature="float $Obfuz$RVA_Value104" newName="$dc" />
+      <field signature="float $Obfuz$RVA_Value105" newName="$Dc" />
+      <field signature="string $Obfuz$RVA_Value106" newName="$ec" />
+      <field signature="int $Obfuz$RVA_Value107" newName="$Ec" />
+      <field signature="int $Obfuz$RVA_Value108" newName="$fc" />
+      <field signature="int $Obfuz$RVA_Value109" newName="$Fc" />
+      <field signature="double $Obfuz$RVA_Value110" newName="$gc" />
       <field signature="string $Obfuz$RVA_Value111" newName="$Gc" />
       <field signature="string $Obfuz$RVA_Value112" newName="$hc" />
-      <field signature="float $Obfuz$RVA_Value113" newName="$Hc" />
-      <field signature="float $Obfuz$RVA_Value114" newName="$ic" />
-      <field signature="float $Obfuz$RVA_Value115" newName="$Ic" />
-      <field signature="string $Obfuz$RVA_Value116" newName="$jc" />
-      <field signature="string $Obfuz$RVA_Value117" newName="$Jc" />
-      <field signature="string $Obfuz$RVA_Value118" newName="$kc" />
+      <field signature="string $Obfuz$RVA_Value113" newName="$Hc" />
+      <field signature="string $Obfuz$RVA_Value114" newName="$ic" />
+      <field signature="string $Obfuz$RVA_Value115" newName="$Ic" />
+      <field signature="float $Obfuz$RVA_Value116" newName="$jc" />
+      <field signature="float $Obfuz$RVA_Value117" newName="$Jc" />
+      <field signature="float $Obfuz$RVA_Value118" newName="$kc" />
       <field signature="string $Obfuz$RVA_Value119" newName="$Kc" />
       <field signature="string $Obfuz$RVA_Value120" newName="$lc" />
       <field signature="string $Obfuz$RVA_Value121" newName="$Lc" />
-      <field signature="int $Obfuz$RVA_Value122" newName="$mc" />
-      <field signature="int $Obfuz$RVA_Value123" newName="$Mc" />
-      <field signature="int $Obfuz$RVA_Value124" newName="$nc" />
+      <field signature="string $Obfuz$RVA_Value122" newName="$mc" />
+      <field signature="string $Obfuz$RVA_Value123" newName="$Mc" />
+      <field signature="string $Obfuz$RVA_Value124" newName="$nc" />
       <field signature="int $Obfuz$RVA_Value125" newName="$Nc" />
       <field signature="int $Obfuz$RVA_Value126" newName="$oc" />
       <field signature="int $Obfuz$RVA_Value127" newName="$Oc" />
       <field signature="int $Obfuz$RVA_Value128" newName="$pc" />
       <field signature="int $Obfuz$RVA_Value129" newName="$Pc" />
+      <field signature="int $Obfuz$RVA_Value130" newName="$ed" />
+      <field signature="int $Obfuz$RVA_Value131" newName="$Ed" />
+      <field signature="int $Obfuz$RVA_Value132" newName="$BK" />
     </type>
     <type fullName="$Obfuz$ProxyCall" newFullName="$O" status="Renamed">
       <method signature="bool $Obfuz$ProxyCall::@$Obfuz$Dispatch_11150_12616511(object, int)" newName="$Pb" oldStackTraceSignature="$Obfuz$ProxyCall:$Obfuz$Dispatch_11150_12616511(Object, Int32)" newStackTraceSignature="$O:$Pb(Object, Int32)" />
@@ -290,7 +293,6 @@
     <type fullName="GameplayBoot/&lt;RunBoot&gt;d__2" newFullName="GameplayBoot/$h" status="Renamed">
       <field signature="int &lt;&gt;1__state" newName="$t" />
       <field signature="[UniTask]Cysharp.Threading.Tasks.CompilerServices.AsyncUniTaskMethodBuilder &lt;&gt;t__builder" newName="$T" />
-      <field signature="[Assembly-CSharp]GameplayBoot &lt;&gt;4__this" newName="$u" />
     </type>
     <type fullName="GameResourceIds" newFullName="$j" status="Renamed" />
     <type fullName="GameSaveKeys" newFullName="$K" status="Renamed">
@@ -428,7 +430,6 @@
       <field signature="int &lt;&gt;1__state" newName="$U" />
       <field signature="[UniTask]Cysharp.Threading.Tasks.CompilerServices.AsyncUniTaskVoidMethodBuilder &lt;&gt;t__builder" newName="$v" />
       <field signature="System.Action wipeSaves" newName="$V" />
-      <field signature="[Assembly-CSharp]SceneLoader &lt;&gt;4__this" newName="$w" />
       <field signature="[UniTask]Cysharp.Threading.Tasks.YieldAwaitable/Awaiter &lt;&gt;u__1" newName="$W" />
     </type>
     <type fullName="SceneLoader/SceneType" newFullName="$H/$i" status="Renamed" />
@@ -530,6 +531,17 @@
       <field signature="[Unity.TextMeshPro]TMPro.TMP_Text _text" newName="$Cb" />
     </type>
     <type fullName="TutorialProgressData" newFullName="$M" status="Renamed" />
+    <type fullName="WheelSpin" newFullName="" status="NotRenamed">
+      <field signature="float _currentDegreesPerSecond" newName="$u" />
+      <field signature="float _acceleration" newName="$w" />
+      <property signature="bool Spinning" newName="$a" />
+      <property signature="float Rpm" newName="$A" />
+      <method signature="bool WheelSpin::get_Spinning([Assembly-CSharp]WheelSpin)" newName="$vm" oldStackTraceSignature="WheelSpin:get_Spinning()" newStackTraceSignature="WheelSpin:$vm()" />
+      <method signature="void WheelSpin::set_Spinning([Assembly-CSharp]WheelSpin, bool)" newName="$Vm" oldStackTraceSignature="WheelSpin:set_Spinning(Boolean)" newStackTraceSignature="WheelSpin:$Vm(Boolean)" />
+      <method signature="float WheelSpin::get_Rpm([Assembly-CSharp]WheelSpin)" newName="$wm" oldStackTraceSignature="WheelSpin:get_Rpm()" newStackTraceSignature="WheelSpin:$wm()" />
+      <method signature="void WheelSpin::set_Rpm([Assembly-CSharp]WheelSpin, float)" newName="$xm" oldStackTraceSignature="WheelSpin:set_Rpm(Single)" newStackTraceSignature="WheelSpin:$xm(Single)" />
+      <method signature="float WheelSpin::TargetDegreesPerSecond([Assembly-CSharp]WheelSpin)" newName="$KQ" oldStackTraceSignature="WheelSpin:TargetDegreesPerSecond()" newStackTraceSignature="WheelSpin:$KQ()" />
+    </type>
   </assembly>
   <assembly name="Game.Ads">
     <type fullName="$Obfuz$ConstFieldHolder$0" newFullName="$FA" status="Renamed">
@@ -1071,12 +1083,12 @@
     <type fullName="Game.Ads.BaseAdsProvider/&lt;CountDown&gt;d__34" newFullName="Game.Ads.BaseAdsProvider/$DA" status="Renamed">
       <field signature="int &lt;&gt;1__state" newName="$bd" />
       <field signature="object &lt;&gt;2__current" newName="$Bd" />
-      <field signature="float duration" newName="$cd" />
-      <field signature="bool rewarded" newName="$Cd" />
       <field signature="bool closesEarly" newName="$dd" />
+      <field signature="float duration" newName="$cd" />
       <field signature="[Game.Ads]Game.Ads.BaseAdsProvider &lt;&gt;4__this" newName="$Dd" />
-      <field signature="float &lt;shownFor&gt;5__1" newName="$ed" />
-      <field signature="float &lt;elapsed&gt;5__2" newName="$Ed" />
+      <field signature="bool rewarded" newName="$Cd" />
+      <field signature="float &lt;shownFor&gt;5__2" newName="$cK" />
+      <field signature="float &lt;elapsed&gt;5__3" newName="$CK" />
       <property signature="object System.Collections.Generic.IEnumerator&lt;System.Object&gt;.Current" newName="$a" />
       <property signature="object System.Collections.IEnumerator.Current" newName="$A" />
       <method signature="void Game.Ads.BaseAdsProvider/&lt;CountDown&gt;d__34::System.IDisposable.Dispose([Game.Ads]Game.Ads.BaseAdsProvider/&lt;CountDown&gt;d__34)" newName="$Go" oldStackTraceSignature="Game.Ads.&lt;CountDown&gt;d__34:System.IDisposable.Dispose()" newStackTraceSignature="Game.Ads.$DA:$Go()" />
@@ -2733,15 +2745,6 @@
       <field signature="int $Obfuz$RVA_Value52" newName="$aK" />
       <field signature="int $Obfuz$RVA_Value53" newName="$AK" />
       <field signature="int $Obfuz$RVA_Value54" newName="$bK" />
-      <field signature="int $Obfuz$RVA_Value55" newName="$BK" />
-      <field signature="int $Obfuz$RVA_Value56" newName="$cK" />
-      <field signature="int $Obfuz$RVA_Value57" newName="$CK" />
-      <field signature="int $Obfuz$RVA_Value58" newName="$dK" />
-      <field signature="int $Obfuz$RVA_Value59" newName="$DK" />
-      <field signature="int $Obfuz$RVA_Value60" newName="$eK" />
-      <field signature="int $Obfuz$RVA_Value61" newName="$EK" />
-      <field signature="int $Obfuz$RVA_Value62" newName="$fK" />
-      <field signature="int $Obfuz$RVA_Value63" newName="$FK" />
     </type>
     <type fullName="$Obfuz$ProxyCall" newFullName="$dB" status="Renamed">
       <method signature="[Game.Cheating]Game.Cheating.AdminAccess $Obfuz$ProxyCall::@$Obfuz$Dispatch_11150_1094182(object, int)" newName="$FG" oldStackTraceSignature="$Obfuz$ProxyCall:$Obfuz$Dispatch_11150_1094182(Object, Int32)" newStackTraceSignature="$dB:$FG(Object, Int32)" />
@@ -2924,8 +2927,8 @@
     <type fullName="$Obfuz$ConstFieldHolder$0" newFullName="$fB" status="Renamed">
       <field signature="string $Obfuz$RVA_Value0" newName="$nK" />
       <field signature="string $Obfuz$RVA_Value1" newName="$NK" />
-      <field signature="int $Obfuz$RVA_Value2" newName="$oK" />
-      <field signature="string $Obfuz$RVA_Value3" newName="$OK" />
+      <field signature="string $Obfuz$RVA_Value2" newName="$dK" />
+      <field signature="int $Obfuz$RVA_Value3" newName="$DK" />
       <field signature="int $Obfuz$RVA_Value4" newName="$pK" />
       <field signature="int $Obfuz$RVA_Value5" newName="$PK" />
       <field signature="int $Obfuz$RVA_Value6" newName="$qK" />
@@ -2953,7 +2956,6 @@
       <field signature="int $Obfuz$RVA_Value28" newName="$bl" />
       <field signature="int $Obfuz$RVA_Value29" newName="$Bl" />
       <field signature="int $Obfuz$RVA_Value30" newName="$cl" />
-      <field signature="int $Obfuz$RVA_Value31" newName="$Cl" />
     </type>
     <type fullName="$Obfuz$ProxyCall" newFullName="$FB" status="Renamed">
       <method signature="[Game.Cheating]Game.Cheating.AdminAccess $Obfuz$ProxyCall::@$Obfuz$Dispatch_11150_1094182(object, int)" newName="$Fh" oldStackTraceSignature="$Obfuz$ProxyCall:$Obfuz$Dispatch_11150_1094182(Object, Int32)" newStackTraceSignature="$FB:$Fh(Object, Int32)" />
@@ -3033,8 +3035,8 @@
   <assembly name="Game.GameResources">
     <type fullName="$Obfuz$ConstFieldHolder$0" newFullName="$LB" status="Renamed">
       <field signature="string $Obfuz$RVA_Value0" newName="$pl" />
-      <field signature="int $Obfuz$RVA_Value1" newName="$Pl" />
-      <field signature="double $Obfuz$RVA_Value2" newName="$ql" />
+      <field signature="double $Obfuz$RVA_Value1" newName="$eK" />
+      <field signature="int $Obfuz$RVA_Value2" newName="$EK" />
       <field signature="double $Obfuz$RVA_Value3" newName="$Ql" />
       <field signature="int $Obfuz$RVA_Value4" newName="$rl" />
       <field signature="double $Obfuz$RVA_Value5" newName="$Rl" />
@@ -3096,7 +3098,6 @@
       <field signature="int $Obfuz$RVA_Value61" newName="$TL" />
       <field signature="int $Obfuz$RVA_Value62" newName="$uL" />
       <field signature="int $Obfuz$RVA_Value63" newName="$UL" />
-      <field signature="int $Obfuz$RVA_Value64" newName="$vL" />
     </type>
     <type fullName="$Obfuz$ProxyCall" newFullName="$mB" status="Renamed">
       <method signature="[Game.GameResources]Game.GameResources.GameResource $Obfuz$ProxyCall::@$Obfuz$Dispatch_2966_2003559(nint, int)" newName="$VH" oldStackTraceSignature="$Obfuz$ProxyCall:$Obfuz$Dispatch_2966_2003559(IntPtr, Int32)" newStackTraceSignature="$mB:$VH(IntPtr, Int32)" />
@@ -3387,19 +3388,19 @@
   <assembly name="Game.MeshGrinding">
     <type fullName="$Obfuz$ConstFieldHolder$0" newFullName="$vB" status="Renamed">
       <field signature="string $Obfuz$RVA_Value0" newName="$dN" />
-      <field signature="int $Obfuz$RVA_Value1" newName="$DN" />
+      <field signature="float $Obfuz$RVA_Value1" newName="$fK" />
       <field signature="int $Obfuz$RVA_Value2" newName="$eN" />
-      <field signature="float $Obfuz$RVA_Value3" newName="$EN" />
-      <field signature="int $Obfuz$RVA_Value4" newName="$fN" />
-      <field signature="int $Obfuz$RVA_Value5" newName="$FN" />
+      <field signature="int $Obfuz$RVA_Value3" newName="$FK" />
+      <field signature="float $Obfuz$RVA_Value4" newName="$oK" />
+      <field signature="float $Obfuz$RVA_Value5" newName="$OK" />
       <field signature="float $Obfuz$RVA_Value6" newName="$gN" />
       <field signature="float $Obfuz$RVA_Value7" newName="$GN" />
-      <field signature="float $Obfuz$RVA_Value8" newName="$hN" />
+      <field signature="int $Obfuz$RVA_Value8" newName="$Cl" />
       <field signature="float $Obfuz$RVA_Value9" newName="$HN" />
       <field signature="float $Obfuz$RVA_Value10" newName="$iN" />
       <field signature="float $Obfuz$RVA_Value11" newName="$IN" />
       <field signature="float $Obfuz$RVA_Value12" newName="$jN" />
-      <field signature="float $Obfuz$RVA_Value13" newName="$JN" />
+      <field signature="int $Obfuz$RVA_Value13" newName="$Pl" />
       <field signature="int $Obfuz$RVA_Value14" newName="$kN" />
       <field signature="int $Obfuz$RVA_Value15" newName="$KN" />
       <field signature="float $Obfuz$RVA_Value16" newName="$lN" />
@@ -3727,8 +3728,8 @@
   <assembly name="Game.Orientation">
     <type fullName="$Obfuz$ConstFieldHolder$0" newFullName="$ac" status="Renamed">
       <field signature="int $Obfuz$RVA_Value0" newName="$go" />
-      <field signature="int $Obfuz$RVA_Value1" newName="$Go" />
-      <field signature="float $Obfuz$RVA_Value2" newName="$ho" />
+      <field signature="float $Obfuz$RVA_Value1" newName="$DN" />
+      <field signature="int $Obfuz$RVA_Value2" newName="$EN" />
       <field signature="int $Obfuz$RVA_Value3" newName="$Ho" />
       <field signature="int $Obfuz$RVA_Value4" newName="$io" />
     </type>
@@ -3778,9 +3779,8 @@
       <field signature="[UnityEngine.CoreModule]UnityEngine.RectTransform &lt;&gt;2__current" newName="$Ao" />
       <field signature="int &lt;&gt;l__initialThreadId" newName="$bo" />
       <field signature="[Game.Orientation]Game.Orientation.OrientationLayout &lt;&gt;4__this" newName="$Bo" />
-      <field signature="[UnityEngine.CoreModule]UnityEngine.RectTransform[] &lt;&gt;s__1" newName="$co" />
-      <field signature="int &lt;&gt;s__2" newName="$Co" />
-      <field signature="[UnityEngine.CoreModule]UnityEngine.RectTransform &lt;target&gt;5__3" newName="$do" />
+      <field signature="[UnityEngine.CoreModule]UnityEngine.RectTransform[] &lt;&gt;7__wrap1" newName="$ql" />
+      <field signature="int &lt;&gt;7__wrap2" newName="$vL" />
       <property signature="[UnityEngine.CoreModule]UnityEngine.RectTransform System.Collections.Generic.IEnumerator&lt;UnityEngine.RectTransform&gt;.Current" newName="$a" />
       <property signature="object System.Collections.IEnumerator.Current" newName="$A" />
       <method signature="void Game.Orientation.OrientationLayout/&lt;Targets&gt;d__19::System.IDisposable.Dispose([Game.Orientation]Game.Orientation.OrientationLayout/&lt;Targets&gt;d__19)" newName="$pp" oldStackTraceSignature="Game.Orientation.&lt;Targets&gt;d__19:System.IDisposable.Dispose()" newStackTraceSignature="Game.Orientation.$YB:$pp()" />
@@ -3818,10 +3818,10 @@
       <field signature="int $Obfuz$RVA_Value4" newName="$dO" />
       <field signature="int $Obfuz$RVA_Value5" newName="$DO" />
       <field signature="int $Obfuz$RVA_Value6" newName="$eO" />
-      <field signature="int $Obfuz$RVA_Value7" newName="$EO" />
+      <field signature="string $Obfuz$RVA_Value7" newName="$fN" />
       <field signature="string $Obfuz$RVA_Value8" newName="$fO" />
-      <field signature="string $Obfuz$RVA_Value9" newName="$FO" />
-      <field signature="float $Obfuz$RVA_Value10" newName="$gO" />
+      <field signature="float $Obfuz$RVA_Value9" newName="$FN" />
+      <field signature="int $Obfuz$RVA_Value10" newName="$hN" />
       <field signature="float $Obfuz$RVA_Value11" newName="$GO" />
       <field signature="string $Obfuz$RVA_Value12" newName="$hO" />
       <field signature="string $Obfuz$RVA_Value13" newName="$HO" />
@@ -3927,9 +3927,9 @@
     <type fullName="Game.Privacy.BasePrivacyConsentProvider/&lt;AnswerAfterDelay&gt;d__23" newFullName="Game.Privacy.BasePrivacyConsentProvider/$Ic" status="Renamed">
       <field signature="int &lt;&gt;1__state" newName="$Yo" />
       <field signature="object &lt;&gt;2__current" newName="$zo" />
+      <field signature="[Game.Privacy]Game.Privacy.BasePrivacyConsentProvider &lt;&gt;4__this" newName="$AO" />
       <field signature="System.Action`1&lt;string&gt; callback" newName="$Zo" />
       <field signature="System.Func`1&lt;string&gt; answer" newName="$aO" />
-      <field signature="[Game.Privacy]Game.Privacy.BasePrivacyConsentProvider &lt;&gt;4__this" newName="$AO" />
       <property signature="object System.Collections.Generic.IEnumerator&lt;System.Object&gt;.Current" newName="$a" />
       <property signature="object System.Collections.IEnumerator.Current" newName="$A" />
       <method signature="void Game.Privacy.BasePrivacyConsentProvider/&lt;AnswerAfterDelay&gt;d__23::System.IDisposable.Dispose([Game.Privacy]Game.Privacy.BasePrivacyConsentProvider/&lt;AnswerAfterDelay&gt;d__23)" newName="$eP" oldStackTraceSignature="Game.Privacy.&lt;AnswerAfterDelay&gt;d__23:System.IDisposable.Dispose()" newStackTraceSignature="Game.Privacy.$Ic:$eP()" />
@@ -4318,8 +4318,6 @@
       <field signature="int $Obfuz$RVA_Value57" newName="$hQ" />
       <field signature="int $Obfuz$RVA_Value58" newName="$HQ" />
       <field signature="int $Obfuz$RVA_Value59" newName="$iQ" />
-      <field signature="int $Obfuz$RVA_Value60" newName="$IQ" />
-      <field signature="int $Obfuz$RVA_Value61" newName="$jQ" />
     </type>
     <type fullName="$Obfuz$ProxyCall" newFullName="$Yc" status="Renamed">
       <method signature="bool $Obfuz$ProxyCall::@$Obfuz$Dispatch_2052_12616511(byte[], int)" newName="$yJ" oldStackTraceSignature="$Obfuz$ProxyCall:$Obfuz$Dispatch_2052_12616511(Byte[], Int32)" newStackTraceSignature="$Yc:$yJ(Byte[], Int32)" />
@@ -4862,8 +4860,8 @@
     <type fullName="Game.TutorialSystem.TutorialManager/&lt;PlayStepAfterDelay&gt;d__57" newFullName="Game.TutorialSystem.TutorialManager/$JC" status="Renamed">
       <field signature="int &lt;&gt;1__state" newName="$ur" />
       <field signature="object &lt;&gt;2__current" newName="$Ur" />
-      <field signature="int index" newName="$vr" />
       <field signature="[Game.TutorialSystem]Game.TutorialSystem.TutorialManager &lt;&gt;4__this" newName="$Vr" />
+      <field signature="int index" newName="$vr" />
       <property signature="object System.Collections.Generic.IEnumerator&lt;System.Object&gt;.Current" newName="$a" />
       <property signature="object System.Collections.IEnumerator.Current" newName="$A" />
       <method signature="void Game.TutorialSystem.TutorialManager/&lt;PlayStepAfterDelay&gt;d__57::System.IDisposable.Dispose([Game.TutorialSystem]Game.TutorialSystem.TutorialManager/&lt;PlayStepAfterDelay&gt;d__57)" newName="$Gq" oldStackTraceSignature="Game.TutorialSystem.&lt;PlayStepAfterDelay&gt;d__57:System.IDisposable.Dispose()" newStackTraceSignature="Game.TutorialSystem.$JC:$Gq()" />
@@ -5573,14 +5571,14 @@
     <type fullName="$Obfuz$ConstFieldHolder$0" newFullName="$rd" status="Renamed">
       <field signature="int $Obfuz$RVA_Value0" newName="$vu" />
       <field signature="int $Obfuz$RVA_Value1" newName="$Vu" />
-      <field signature="string $Obfuz$RVA_Value2" newName="$wu" />
+      <field signature="int $Obfuz$RVA_Value2" newName="$JN" />
       <field signature="int $Obfuz$RVA_Value3" newName="$Wu" />
       <field signature="int $Obfuz$RVA_Value4" newName="$xu" />
-      <field signature="int $Obfuz$RVA_Value5" newName="$Xu" />
+      <field signature="string $Obfuz$RVA_Value5" newName="$co" />
       <field signature="string $Obfuz$RVA_Value6" newName="$yu" />
-      <field signature="string $Obfuz$RVA_Value7" newName="$Yu" />
+      <field signature="int $Obfuz$RVA_Value7" newName="$Co" />
       <field signature="int $Obfuz$RVA_Value8" newName="$zu" />
-      <field signature="int $Obfuz$RVA_Value9" newName="$Zu" />
+      <field signature="string $Obfuz$RVA_Value9" newName="$do" />
       <field signature="string $Obfuz$RVA_Value10" newName="$aU" />
       <field signature="string $Obfuz$RVA_Value11" newName="$AU" />
       <field signature="string $Obfuz$RVA_Value12" newName="$bU" />
@@ -5590,21 +5588,20 @@
       <field signature="string $Obfuz$RVA_Value16" newName="$dU" />
       <field signature="string $Obfuz$RVA_Value17" newName="$DU" />
       <field signature="string $Obfuz$RVA_Value18" newName="$eU" />
-      <field signature="string $Obfuz$RVA_Value19" newName="$EU" />
+      <field signature="int $Obfuz$RVA_Value19" newName="$Go" />
       <field signature="int $Obfuz$RVA_Value20" newName="$fU" />
       <field signature="int $Obfuz$RVA_Value21" newName="$FU" />
       <field signature="int $Obfuz$RVA_Value22" newName="$gU" />
-      <field signature="int $Obfuz$RVA_Value23" newName="$GU" />
-      <field signature="string $Obfuz$RVA_Value24" newName="$hU" />
+      <field signature="string $Obfuz$RVA_Value23" newName="$ho" />
+      <field signature="int $Obfuz$RVA_Value24" newName="$EO" />
       <field signature="int $Obfuz$RVA_Value25" newName="$HU" />
       <field signature="int $Obfuz$RVA_Value26" newName="$iU" />
-      <field signature="int $Obfuz$RVA_Value27" newName="$IU" />
+      <field signature="string $Obfuz$RVA_Value27" newName="$FO" />
       <field signature="string $Obfuz$RVA_Value28" newName="$jU" />
       <field signature="string $Obfuz$RVA_Value29" newName="$JU" />
       <field signature="string $Obfuz$RVA_Value30" newName="$kU" />
       <field signature="string $Obfuz$RVA_Value31" newName="$KU" />
       <field signature="string $Obfuz$RVA_Value32" newName="$lU" />
-      <field signature="string $Obfuz$RVA_Value33" newName="$LU" />
     </type>
     <type fullName="$Obfuz$RVA$0" newFullName="$sd" status="Renamed">
       <field signature="[GlobalGameEvents.Zenject]$ObfuzRVA$DataHolder2048 $RVA_Data0" newName="$mU" />
@@ -5629,7 +5626,6 @@
       <field signature="System.Collections.Generic.List`1&lt;System.IDisposable&gt; _tokens" newName="$Tu" />
     </type>
     <type fullName="Game.Events.DI.GlobalGameEventsInstaller" newFullName="" status="NotRenamed">
-      <method signature="void Game.Events.DI.GlobalGameEventsInstaller::ValidateEventPaths([GlobalGameEvents.Zenject]Game.Events.DI.GlobalGameEventsInstaller, [GlobalGameEvents.Core]Game.Events.IEventPathRegistry)" newName="$xm" oldStackTraceSignature="Game.Events.DI.GlobalGameEventsInstaller:ValidateEventPaths(IEventPathRegistry)" newStackTraceSignature="Game.Events.DI.GlobalGameEventsInstaller:$xm($zC)" />
       <method signature="[GlobalGameEvents.Core]Game.Events.GameEventsSettings Game.Events.DI.GlobalGameEventsInstaller::BuildInlineSettings([GlobalGameEvents.Zenject]Game.Events.DI.GlobalGameEventsInstaller)" newName="$Xm" oldStackTraceSignature="Game.Events.DI.GlobalGameEventsInstaller:BuildInlineSettings()" newStackTraceSignature="Game.Events.DI.GlobalGameEventsInstaller:$Xm()" />
     </type>
     <type fullName="Game.Events.DI.GlobalGameEventsInstaller/NestedGameEventsPolicy" newFullName="Game.Events.DI.GlobalGameEventsInstaller/$Od" status="Renamed" />

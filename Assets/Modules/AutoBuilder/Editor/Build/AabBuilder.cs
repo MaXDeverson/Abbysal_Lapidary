@@ -74,6 +74,7 @@ namespace Game.AutoBuilder
         private static void RunAndroidBuild(AabBuildRequest request, string directory, AabBuildResult result)
         {
             bool appBundleBefore = EditorUserBuildSettings.buildAppBundle;
+            bool exportProjectBefore = EditorUserBuildSettings.exportAsGoogleAndroidProject;
             DebugSymbolLevel symbolLevelBefore = UserBuildSettings.DebugSymbols.level;
             DebugSymbolFormat symbolFormatBefore = UserBuildSettings.DebugSymbols.format;
 
@@ -83,6 +84,8 @@ namespace Game.AutoBuilder
 
                 bool appBundle = request.Format == AndroidPackageFormat.Aab;
                 EditorUserBuildSettings.buildAppBundle = appBundle;
+                // With "Export Project" on, Unity writes a Gradle project folder instead of the package.
+                EditorUserBuildSettings.exportAsGoogleAndroidProject = false;
                 if (appBundle && request.IncludeSymbols)
                 {
                     UserBuildSettings.DebugSymbols.level = DebugSymbolLevel.SymbolTable;
@@ -96,11 +99,17 @@ namespace Game.AutoBuilder
                     PlayerSettings.Android.keyaliasPass = request.KeyaliasPass;
                 }
 
-                if (BuildPlayer(request, result))
+                if (!BuildPlayer(request, result))
+                    return;
+
+                if (!File.Exists(result.OutputPath))
                 {
-                    result.Succeeded = true;
-                    result.SizeBytes = AutoBuilderPaths.Size(result.OutputPath);
+                    result.Error = $"Unity reported success, but {result.OutputPath} is not a package file.";
+                    return;
                 }
+
+                result.Succeeded = true;
+                result.SizeBytes = AutoBuilderPaths.Size(result.OutputPath);
             }
             catch (Exception exception)
             {
@@ -110,6 +119,7 @@ namespace Game.AutoBuilder
             finally
             {
                 EditorUserBuildSettings.buildAppBundle = appBundleBefore;
+                EditorUserBuildSettings.exportAsGoogleAndroidProject = exportProjectBefore;
                 UserBuildSettings.DebugSymbols.level = symbolLevelBefore;
                 UserBuildSettings.DebugSymbols.format = symbolFormatBefore;
             }
